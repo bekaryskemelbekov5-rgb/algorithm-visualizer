@@ -8,6 +8,7 @@ Live demo: https://bekaryskemelbekov5-rgb.github.io/algorithm-visualizer/
 - Bubble sort
 - Selection sort
 - Insertion sort
+- Quick sort
 - Linear search
 - Binary search
 
