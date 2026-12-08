@@ -10,6 +10,7 @@ const complexity = {
   bubble: "O(n²)",
   selection: "O(n²)",
   insertion: "O(n²)",
+  quick: "O(n log n)",
   linear: "O(n)",
   binary: "O(log n)"
 };
@@ -17,6 +18,11 @@ const complexity = {
 function expectedComparisons(algo, n) {
   if (algo === "bubble" || algo === "selection") return n * (n - 1) / 2;
   if (algo === "insertion") return (n - 1) + " to " + n * (n - 1) / 2;
+  if (algo === "quick") {
+    let h = 0;
+    for (let k = 1; k <= n; k++) h += 1 / k;
+    return "about " + Math.round(2 * (n + 1) * h - 4 * n) + " on average, at most " + n * (n - 1) / 2;
+  }
   if (algo === "linear") return "up to " + n;
   return "up to " + (Math.floor(Math.log2(n)) + 1);
 }
@@ -103,6 +109,42 @@ function insertionSort(a) {
   }
 }
 
+function quickSort(a) {
+  const sorted = [];
+  quick(a, 0, a.length - 1, sorted);
+}
+
+function quick(a, low, high, sorted) {
+  if (low > high) return;
+  if (low === high) {
+    sorted.push(low);
+    return;
+  }
+  const pivot = a[high];
+  addStep(a, [high], sorted, `Pivot is ${pivot}`, -1, [low, high]);
+  let i = low;
+  for (let j = low; j < high; j++) {
+    comps++;
+    addStep(a, [j, high], sorted, `Compare ${a[j]} with pivot ${pivot}`, -1, [low, high]);
+    if (a[j] < pivot) {
+      if (i !== j) {
+        [a[i], a[j]] = [a[j], a[i]];
+        swaps++;
+        addStep(a, [i, j], sorted, `${a[i]} < ${pivot}, move it to the left part`, -1, [low, high]);
+      }
+      i++;
+    }
+  }
+  if (i !== high) {
+    [a[i], a[high]] = [a[high], a[i]];
+    swaps++;
+  }
+  sorted.push(i);
+  addStep(a, [i], sorted, `Pivot ${pivot} is now in its final place`, -1, [low, high]);
+  quick(a, low, i - 1, sorted);
+  quick(a, i + 1, high, sorted);
+}
+
 function linearSearch(a, target) {
   for (let i = 0; i < a.length; i++) {
     comps++;
@@ -160,6 +202,7 @@ function prepare() {
   if (algo === "bubble") bubbleSort(a);
   if (algo === "selection") selectionSort(a);
   if (algo === "insertion") insertionSort(a);
+  if (algo === "quick") quickSort(a);
   if (algo === "linear") linearSearch(a, target);
   if (algo === "binary") binarySearch(a, target);
 
