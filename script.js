@@ -14,6 +14,13 @@ const complexity = {
   binary: "O(log n)"
 };
 
+function expectedComparisons(algo, n) {
+  if (algo === "bubble" || algo === "selection") return n * (n - 1) / 2;
+  if (algo === "insertion") return (n - 1) + " to " + n * (n - 1) / 2;
+  if (algo === "linear") return "up to " + n;
+  return "up to " + (Math.floor(Math.log2(n)) + 1);
+}
+
 let array = [];
 let steps = [];
 let current = 0;
@@ -162,6 +169,7 @@ function prepare() {
   }
 
   document.getElementById("complexity").textContent = complexity[algo];
+  document.getElementById("expected").textContent = expectedComparisons(algo, a.length);
   show();
 }
 
